@@ -45,7 +45,7 @@ dependencies {
     implementation("com.google.firebase:firebase-storage-ktx:20.3.0") // Hoặc phiên bản mới nhất
 
     // Thư viện Glide để load ảnh cực nhanh và bo tròn ảnh
-    implementation("com.github.bumptech.glide:glide:4.16.0")
+    implementation("com.github.bumptech.glide:glide:5.0.9")
 
     // 2. Cập nhật lên phiên bản ổn định mới nhất (Quan trọng)
     implementation 'androidx.core:core-ktx:1.13.1'
@@ -68,6 +68,6 @@ dependencies {
     implementation("com.google.firebase:firebase-storage-ktx:20.3.0")
 
     // Thư viện Glide để load ảnh từ link URL siêu mượt
-    implementation("com.github.bumptech.glide:glide:4.16.0")
+    implementation("com.github.bumptech.glide:glide:5.0.9")
 //    gradle implementation("com.google.android.material:material:1.12.0") implementation("androidx.constraintlayout:constraintlayout:2.1.4")
 }
