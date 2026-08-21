@@ -59,7 +59,7 @@ dependencies {
     implementation 'com.nabinbhandari.android:permissions:3.8'
     implementation 'com.amitshekhar.android:android-networking:1.0.2'
     implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.29'
-    implementation "com.airbnb.android:lottie:5.2.0"
+    implementation "com.airbnb.android:lottie:6.7.1"
 
     // 4. Kiểm thử
     testImplementation 'junit:junit:4.13.2'
