@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:animateLayoutChanges="true"
+    android:background="#0B0B0D"
+    android:gravity="center"
+    android:orientation="vertical"
+    tools:context=".GroupCall.Activity.GroupCallActivity">
+
+    <!-- ===== TOOLBAR ===== -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/material_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/transparentColor"
+        app:contentInsetStart="0dp"
+        app:titleTextColor="@color/white">
+
+        <LinearLayout
+            android:id="@+id/meetingLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="12dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_meeting_badge"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp">
+
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/recordingLottie"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginRight="10dp"
+                android:scaleType="fitCenter"
+                android:scaleX="1.1"
+                android:scaleY="1.1"
+                android:visibility="gone"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:lottie_rawRes="@raw/recording" />
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/txtMeetingId"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/white"
+                    android:textFontWeight="600"
+                    android:textSize="15sp" />
+
+                <ImageButton
+                    android:id="@+id/btnCopyContent"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginLeft="7dp"
+                    android:layout_toRightOf="@+id/txtMeetingId"
+                    android:background="@color/transparentColor"
+                    android:src="@drawable/ic_outline_content_copy_24"
+                    app:tint="#B5B9C2" />
+
+                <TextView
+                    android:id="@+id/txtMeetingTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/txtMeetingId"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="00:00:00"
+                    android:textColor="#8A8F99"
+                    android:textFontWeight="600"
+                    android:textSize="12.5sp" />
+
+            </RelativeLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginEnd="14dp">
+
+            <ImageButton
+                android:id="@+id/btnSwitchCameraMode"
+                android:layout_width="40dp"
+                android:layout_height="28dp"
+                android:background="@drawable/bg_round_icon_btn"
+                android:contentDescription="@string/switch_camera"
+                android:padding="9dp"
+                android:src="@drawable/ic_baseline_flip_camera_android_24"
+                app:tint="@color/white" />
+
+        </LinearLayout>
+
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <!-- ===== KHU VỰC VIDEO ===== -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/participants_Layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/localScreenShareView"
+                android:layout_width="match_parent"
+                android:layout_height="420dp"
+                android:background="#15171B"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/ivLocalScreenShareNetwork"
+                    android:layout_width="35sp"
+                    android:layout_height="35sp"
+                    android:layout_gravity="right"
+                    android:layout_marginEnd="5dp"
+                    android:padding="6dp"
+                    android:src="@drawable/green_signal" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="120sp"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="Bạn đang chia sẻ màn hình với mọi người"
+                        android:textColor="@color/white"
+                        android:textFontWeight="500"
+                        android:textSize="16dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnStopScreenShare"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0"
+                        android:paddingHorizontal="18dp"
+                        android:paddingVertical="10dp"
+                        android:text="Dừng trình chiếu"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textFontWeight="500"
+                        android:textSize="15dp"
+                        app:backgroundTint="#E53935"
+                        app:cornerRadius="24dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/shareLayout"
+                android:layout_width="match_parent"
+                android:layout_height="420dp"
+                android:visibility="gone">
+
+                <live.videosdk.rtc.android.VideoView
+                    android:id="@+id/shareView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/ivParticipantScreenShareNetwork"
+                    android:layout_width="35sp"
+                    android:layout_height="35sp"
+                    android:layout_gravity="right"
+                    android:layout_marginEnd="5dp"
+                    android:padding="6dp"
+                    android:src="@drawable/green_signal"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvScreenShareParticipantName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|bottom"
+                    android:layout_margin="10dp"
+                    android:background="@drawable/name_style"
+                    android:fontFamily="sans-serif-medium"
+                    android:padding="6dp"
+                    android:textColor="@color/white"
+                    android:textFontWeight="600"
+                    android:textSize="14dp"
+                    android:visibility="gone" />
+
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/participants_linearLayout"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/viewPager_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <androidx.viewpager2.widget.ViewPager2
+                        android:id="@+id/view_pager_video_grid"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:animateLayoutChanges="false" />
+
+                </LinearLayout>
+
+                <com.google.android.material.tabs.TabLayout
+                    android:id="@+id/tab_layout_dots"
+                    android:layout_width="wrap_content"
+                    android:layout_height="8dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_margin="6dp"
+                    android:background="@color/transparentColor"
+                    app:tabBackground="@drawable/dot_selector"
+                    app:tabGravity="center"
+                    app:tabIndicatorHeight="0dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- ===== THANH ĐIỀU KHIỂN DƯỚI ĐÁY ===== -->
+    <com.google.android.material.bottomappbar.BottomAppBar
+        android:id="@+id/bottomAppbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:animateLayoutChanges="true"
+        android:background="#0B0B0D"
+        android:backgroundTint="@color/transparentColor"
+        android:gravity="center_horizontal"
+        android:paddingVertical="14dp"
+        tools:ignore="BottomAppBar">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_vertical">
+
+            <!-- Rời cuộc gọi: nổi bật nhất, hình vuông bo góc -->
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/btnLeave"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginEnd="14dp"
+                android:contentDescription="@string/leave_meeting"
+                android:src="@drawable/ic_end_call"
+                app:backgroundTint="#E53935"
+                app:fabSize="normal"
+                app:maxImageSize="24sp"
+                app:shapeAppearanceOverlay="@style/fab_square"
+                app:tint="@color/white" />
+
+            <!-- Mic: pill chứa toggle + chọn thiết bị -->
+            <LinearLayout
+                android:id="@+id/micLayout"
+                android:layout_width="wrap_content"
+                android:layout_height="56dp"
+                android:layout_marginEnd="14dp"
+                android:background="@drawable/layout_selected"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="4dp"
+                app:borderWidth="0dp">
+
+                <ImageButton
+                    android:id="@+id/btnMic"
+                    android:layout_width="22sp"
+                    android:layout_height="22sp"
+                    android:layout_margin="8dp"
+                    android:background="@color/transparentColor"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/ic_mic_on"
+                    app:tint="@color/white" />
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="22dp"
+                    android:background="#33FFFFFF" />
+
+                <ImageButton
+                    android:id="@+id/btnAudioSelection"
+                    android:layout_width="24sp"
+                    android:layout_height="24sp"
+                    android:layout_margin="4dp"
+                    android:background="@color/transparentColor"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/ic_baseline_arrow_drop_down_24"
+                    app:tint="@color/white" />
+
+            </LinearLayout>
+
+            <!-- Camera -->
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/btnWebcam"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginEnd="14dp"
+                android:contentDescription="@string/toggle_camera"
+                android:src="@drawable/ic_video_camera"
+                app:backgroundTint="#1C1E22"
+                app:borderWidth="0dp"
+                app:fabSize="normal"
+                app:maxImageSize="24sp"
+                app:shapeAppearanceOverlay="@style/fab_square"
+                app:tint="@color/white" />
+
+            <!-- Chat -->
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/btnChat"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginEnd="14dp"
+                android:contentDescription="@string/chat"
+                android:src="@drawable/ic_chat"
+                app:backgroundTint="#1C1E22"
+                app:borderWidth="0dp"
+                app:fabSize="normal"
+                app:maxImageSize="24sp"
+                app:shapeAppearanceOverlay="@style/fab_square"
+                app:tint="@color/white" />
+
+            <!-- More -->
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/btnMore"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:contentDescription="@string/more_options"
+                android:src="@drawable/ic_more_options"
+                app:backgroundTint="#1C1E22"
+                app:borderWidth="0dp"
+                app:fabSize="normal"
+                app:maxImageSize="24sp"
+                app:shapeAppearanceOverlay="@style/fab_square"
+                app:tint="@color/white" />
+
+        </LinearLayout>
+
+    </com.google.android.material.bottomappbar.BottomAppBar>
+
+</LinearLayout>

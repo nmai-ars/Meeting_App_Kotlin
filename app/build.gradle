@@ -1,0 +1,73 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'com.google.gms.google-services'
+    id 'com.google.firebase.crashlytics'
+}
+
+android {
+    namespace "live.videosdk.rtc.android.kotlin"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "live.videosdk.rtc.android.kotlin"
+        minSdk 23
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField "String", "AUTH_TOKEN", '"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlrZXkiOiI1MjhkZGI2ZC00MDE0LTRlMjktYWFmMC05ZWI1ZTlmMDUzZjgiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIl0sImlhdCI6MTc4MjA5NzI1OSwiZXhwIjoxNzgyNzAyMDU5fQ.YCLzFG8MZH7OrbBpUBNDv6F2-6b8Abr8s_8IthvLs9Y"'
+        buildConfigField 'String', 'AUTH_URL', '""'
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+dependencies {
+    // 1. Firebase BOM (Giữ nguyên)
+    implementation platform('com.google.firebase:firebase-bom:33.0.0')
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.google.firebase:firebase-crashlytics'
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-firestore'
+    implementation("com.google.firebase:firebase-storage-ktx:20.3.0") // Hoặc phiên bản mới nhất
+
+    // Thư viện Glide để load ảnh cực nhanh và bo tròn ảnh
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+
+    // 2. Cập nhật lên phiên bản ổn định mới nhất (Quan trọng)
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0' // Nâng cấp để hết lỗi Google Play Services
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.cardview:cardview:1.0.0'
+
+    // 3. Các thư viện khác
+    implementation 'live.videosdk:rtc-android-sdk:1.1.1'
+    implementation 'com.nabinbhandari.android:permissions:3.8'
+    implementation 'com.amitshekhar.android:android-networking:1.0.2'
+    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.29'
+    implementation "com.airbnb.android:lottie:5.2.0"
+
+    // 4. Kiểm thử
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+    implementation("com.google.firebase:firebase-storage-ktx:20.3.0")
+
+    // Thư viện Glide để load ảnh từ link URL siêu mượt
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+//    gradle implementation("com.google.android.material:material:1.12.0") implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+}

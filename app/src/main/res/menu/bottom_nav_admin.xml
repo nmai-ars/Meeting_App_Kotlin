@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_admin_call"
+        android:title="Gọi điện"
+        android:icon="@drawable/baseline_call_24" />
+    <item
+        android:id="@+id/nav_admin_users"
+        android:title="Người dùng"
+        android:icon="@drawable/ic_people" />
+    <item
+        android:id="@+id/nav_admin_history"
+        android:title="Cá nhân"
+        android:icon="@drawable/ic_person" /> <!-- Dùng icon lịch sử/đồng hồ -->
+</menu>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "318973381248",
+    "project_id": "meetingapp-a9de8",
+    "storage_bucket": "meetingapp-a9de8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:318973381248:android:ff399c8671cbbd45f47465",
+        "android_client_info": {
+          "package_name": "live.videosdk.rtc.android.kotlin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBiLpLVbr1L-XOycnUnRdHWnGhKAecjw20"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

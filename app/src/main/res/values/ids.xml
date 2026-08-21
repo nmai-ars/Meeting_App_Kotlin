@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="fragContainer" type="id" />
+    <item name="toolbarHistory" type="id" />
+    <item name="rvHistory" type="id" />
+</resources>

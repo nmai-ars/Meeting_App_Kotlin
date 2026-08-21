@@ -1,0 +1,14 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_call"
+        android:title="Gọi điện"
+        android:icon="@drawable/baseline_call_24" />
+    <item
+        android:id="@+id/nav_history"
+        android:title="Lịch sử"
+        android:icon="@drawable/ic_history" />
+    <item
+        android:id="@+id/nav_profile"
+        android:title="Cá nhân"
+        android:icon="@drawable/ic_person" />
+</menu>
